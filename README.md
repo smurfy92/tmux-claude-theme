@@ -196,6 +196,13 @@ prefix + I      # installe les plugins (resurrect, continuum, sensible)
 ```
 > Le **prefix** par défaut de cette conf est le **backtick** `` ` `` (et non `C-b`).
 
+> **Clavier AZERTY (macOS « ABC – AZERTY »).** La touche en haut à gauche y tape `@`, et `` ` `` y
+> est une touche morte : `` ` `` suivi d'une voyelle donne une lettre accentuée (`à`, `è`), que tmux
+> ne reconnaît pas comme un préfixe. La conf déclare donc `@` en **second préfixe** (`prefix2`),
+> actif sur les deux dispositions : même geste, quel que soit le clavier. Pour taper `@` lui-même,
+> appuyer deux fois (`@@`). En AZERTY, `prefix + 1…9` se tape avec Maj (`&` `é` `"`… sont déjà
+> des raccourcis tmux : `&` ferme la window, `"` coupe le pane).
+
 ---
 
 ## ⌨️ Raccourcis principaux
@@ -203,6 +210,7 @@ prefix + I      # installe les plugins (resurrect, continuum, sensible)
 | Raccourci | Action |
 |-----------|--------|
 | `` ` `` | prefix (remplace `C-b`) |
+| `@` | second prefix, pour un clavier AZERTY : même touche physique que `` ` `` en QWERTY (voir ci-dessous) |
 | `prefix + w` | `choose-tree` coloré par état Claude |
 | `prefix + s` | idem, vue par sessions |
 | `prefix + a` | saute à la prochaine session Claude en attente |
