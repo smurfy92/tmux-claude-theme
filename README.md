@@ -293,4 +293,4 @@ GitHub rejoue les deux commandes.
 
 ## Licence
 
-MIT — fais-en ce que tu veux.
+MIT — fais-en ce que tu veux. Texte complet dans [LICENSE](LICENSE).
