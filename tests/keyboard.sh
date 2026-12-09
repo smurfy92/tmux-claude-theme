@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Test de bout en bout de la section clavier de tmux.conf : un client réel (expect)
 # tape des touches sur un serveur tmux isolé (-L kb), disposition forcée par
-# TMUX_KBD_LAYOUT. Nécessite ~/.tmux/scripts/kbd-azerty.sh (install.sh).
+# TMUX_KBD_LAYOUT. Nécessite ~/.tmux/scripts/kbd-layout.sh (install.sh).
 # Usage : tests/keyboard.sh [chemin de tmux.conf]
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 CONF="${1:-$ROOT/../tmux.conf}"
@@ -16,9 +16,12 @@ run() {
 pane() { K capture-pane -p -t t; }
 K kill-server 2>/dev/null
 K -f "$CONF" new-session -d -s t -x 120 -y 30 'zsh -f'
-for b in a 1 z w q c; do K bind -T prefix "$b" set -g @hit "$b"; done
+load_err="$(K source-file "$CONF" 2>&1)"
+for b in a 1 z w q c 6 ,; do K bind -T prefix "$b" set -g @hit "$b"; done
 fail=0
 expect_eq() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1 : obtenu « $2 », attendu « $3 »"; fail=1; fi; }
+
+expect_eq "la conf se charge sans erreur" "$load_err" ""
 
 run azerty @ q;   expect_eq "AZERTY @ q (position du A) → prefix a" "$(chk)" a
 run azerty @ '&'; expect_eq "AZERTY @ & (position du 1) → prefix 1" "$(chk)" 1
@@ -31,5 +34,15 @@ run qwerty 'x@y.fr'; expect_eq "QWERTY : x@y.fr s'écrit tel quel" "$(pane | gre
 expect_eq "QWERTY : @ ne déclenche aucun raccourci" "$(chk)" none
 K send-keys -t t C-u; K clear-history -t t
 run azerty @ @; expect_eq "AZERTY : @@ écrit @" "$(pane | grep -o '% @$' | head -1 | cut -c3-)" "@"
+K send-keys -t t C-u; K clear-history -t t
+run pc '²' q;   expect_eq "Français PC ² q (position du A) → prefix a" "$(chk)" a
+run pc '²' '&'; expect_eq "Français PC ² & (position du 1) → prefix 1" "$(chk)" 1
+run pc '²' -;   expect_eq "Français PC ² - (position du 6) → prefix 6" "$(chk)" 6
+run pc '²' c;   expect_eq "Français PC ² c (touche identique, Any) → prefix c" "$(chk)" c
+run pc "²" ";";  expect_eq "Français PC ² ; (position de la virgule) → prefix ," "$(chk)" ,
+run pc 'x@y.fr'; expect_eq "Français PC : x@y.fr s'écrit tel quel" "$(pane | grep -o 'x@y.fr' | head -1)" "x@y.fr"
+expect_eq "Français PC : @ ne déclenche aucun raccourci" "$(chk)" none
+K send-keys -t t C-u; K clear-history -t t
+run pc '²' '²'; expect_eq "Français PC : ²² écrit ²" "$(pane | grep -o '% ²$' | head -1 | cut -c3-)" "²"
 K kill-server
 exit $fail

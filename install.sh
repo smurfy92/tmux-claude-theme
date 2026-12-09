@@ -26,7 +26,7 @@ echo "→ Liens de configuration"
 link "$REPO_DIR/tmux.conf"          "$HOME/.tmux.conf"
 link "$REPO_DIR/scripts/cc-states.sh" "$HOME/.tmux/scripts/cc-states.sh"
 link "$REPO_DIR/scripts/cc-jump.sh"   "$HOME/.tmux/scripts/cc-jump.sh"
-link "$REPO_DIR/scripts/kbd-azerty.sh" "$HOME/.tmux/scripts/kbd-azerty.sh"
+link "$REPO_DIR/scripts/kbd-layout.sh" "$HOME/.tmux/scripts/kbd-layout.sh"
 chmod +x "$REPO_DIR/scripts/"*.sh
 
 # tmux Plugin Manager (tpm) — requis pour les plugins (resurrect/continuum/sensible).

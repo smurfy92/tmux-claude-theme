@@ -196,13 +196,14 @@ prefix + I      # installe les plugins (resurrect, continuum, sensible)
 ```
 > Le **prefix** par défaut de cette conf est le **backtick** `` ` `` (et non `C-b`).
 
-> **Clavier AZERTY (macOS « ABC – AZERTY »).** La touche du préfixe (en haut à gauche, entre
-> Tab et Échap) y tape `@`, et les lettres et chiffres changent de place. La conf suit la
-> **position** des touches : en AZERTY, `@` puis la touche du A QWERTY (qui tape `q`) lance
-> `prefix + a`, la touche du 1 (qui tape `&`) lance `prefix + 1`, etc. `@` n'est un préfixe
-> que si la disposition active est AZERTY (vérifiée à chaque appui par
-> `scripts/kbd-azerty.sh`, ~15 ms) : en QWERTY, `@` s'écrit normalement. Pour taper `@` en
-> AZERTY : `@@`. Test : `tests/keyboard.sh`.
+> **Claviers AZERTY (macOS « ABC – AZERTY » et « Français – PC »).** La touche du préfixe
+> (en haut à gauche, entre Tab et Échap) y tape `@` (ABC – AZERTY) ou `²` (Français – PC), et
+> les lettres et chiffres changent de place. La conf suit la **position** des touches : en
+> AZERTY, le préfixe puis la touche du A QWERTY (qui tape `q`) lance `prefix + a`, la touche
+> du 1 (qui tape `&`) lance `prefix + 1`, etc. `@` et `²` ne sont un préfixe que si la
+> disposition active est la bonne (vérifiée à chaque appui par `scripts/kbd-layout.sh`,
+> ~15 ms) : ailleurs, ils s'écrivent normalement. Pour taper le caractère lui-même : `@@` en
+> ABC – AZERTY, `²²` en Français – PC. Test : `tests/keyboard.sh`.
 
 ---
 
@@ -211,7 +212,7 @@ prefix + I      # installe les plugins (resurrect, continuum, sensible)
 | Raccourci | Action |
 |-----------|--------|
 | `` ` `` | prefix (remplace `C-b`) |
-| `@` | prefix en AZERTY (même touche physique que `` ` `` en QWERTY, raccourcis par position — voir ci-dessous) |
+| `@` / `²` | prefix en ABC – AZERTY / Français – PC (même touche physique que `` ` `` en QWERTY, raccourcis par position — voir ci-dessus) |
 | `prefix + w` | `choose-tree` coloré par état Claude |
 | `prefix + s` | idem, vue par sessions |
 | `prefix + a` | saute à la prochaine session Claude en attente |
