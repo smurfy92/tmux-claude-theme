@@ -81,7 +81,9 @@ Configuré par [`setup-hooks.sh`](setup-hooks.sh), qui **fusionne** ces hooks da
 Claude écrit aussi l'état dans le **titre du pane** :
 - `✳ …` → tour terminé : au repos **ou** en attente (le titre ne distingue pas !) ;
 - `⠐ ⠂ ⠄ …` (braille animé) → spinner = `work` ;
-- titre vide / hostname → `shell`.
+- titre vide / hostname → `shell` ;
+- titre vide mais Claude Code dans le pane (`claude attach` d'une session d'arrière-plan) →
+  état lu par `claude agents --json`, à défaut d'après le contenu affiché.
 
 Pour les panes `✳`, le script [`scripts/cc-states.sh`](scripts/cc-states.sh) **capture
 le contenu** et cherche deux signaux d'attente :
@@ -278,7 +280,7 @@ tmux-claude-theme/
 
 ```bash
 ./test.sh          # 20 cas : les 4 états, question libre, menu, hook périmé, purge, lien cassé, périmètre (13–20)
-shellcheck scripts/*.sh hooks/*.sh install.sh setup-hooks.sh test.sh tests/bin/tmux
+shellcheck scripts/*.sh hooks/*.sh install.sh setup-hooks.sh test.sh tests/bin/*
 ```
 
 `test.sh` ne touche pas au serveur tmux : un faux `tmux` (`tests/bin/tmux`) est placé

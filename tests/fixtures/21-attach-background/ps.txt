@@ -1,0 +1,4 @@
+%1|-zsh
+%1|/Users/x/.local/bin/claude attach aaaa1111
+%2|claude attach bbbb2222
+%3|claude attach cccc3333
