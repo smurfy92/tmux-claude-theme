@@ -11,6 +11,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: shellcheck
-        run: shellcheck scripts/*.sh hooks/*.sh install.sh setup-hooks.sh test.sh tests/bin/tmux
+        run: shellcheck scripts/*.sh hooks/*.sh install.sh setup-hooks.sh test.sh tests/bin/*
       - name: tests sur fixtures
         run: ./test.sh

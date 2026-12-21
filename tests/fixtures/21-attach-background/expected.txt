@@ -1,0 +1,6 @@
+#[fg=#1e1e2e]#[bg=#f38ba8]#[bold]#[blink] ◆ 1 #[default] #[fg=#fab387]◐ 1#[default] 
+s:0=work
+s:1=idle
+s:2=waiting
+s:3=shell
+s:4=shell

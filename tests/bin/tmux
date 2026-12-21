@@ -9,6 +9,7 @@
 #                     par test.sh, format session:index|pane_id|périmètre|pid),
 #                     sinon colonne pane_id de windows.txt
 #   capture-pane -t S:I -p -> tests/fixtures/<cas>/screens/<pane_id>.txt
+#   display-message -p -t <pane> '#{pane_tty}' -> /dev/<pane> si le cas a ps.txt
 #   set -w -t S:I @cc_state X -> ajoute "S:I=X" à $CC_RESULT
 #   set -w -t S:I <option> X  -> ajoute "S:I <option>=X"
 #   set -wu -t S:I <option>   -> ajoute "S:I <option>=" (valeur vide)
@@ -46,6 +47,7 @@ case "${1:-}" in
     pane="$(awk -F'|' -v t="$target" '$1":"$2==t{print $3}' "$fix/windows.txt")"
     [ -r "$fix/screens/$pane.txt" ] && cat "$fix/screens/$pane.txt"
     ;;
+  display-message) [ -e "$fix/ps.txt" ] && printf '/dev/%s\n' "${4:-}" ;;
   set)
     # Découpe sur les arguments « ; » : chaque sous-commande est enregistrée seule.
     one=()

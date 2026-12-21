@@ -12,7 +12,9 @@
 #     l'installation des hooks.
 #  B) HEURISTIQUE titre/contenu (fallback universel, marche sans hooks) :
 #     - titre braille animé        -> work
-#     - titre vide / shell zsh      -> shell
+#     - titre vide / shell zsh      -> shell, sauf si la commande est Claude Code :
+#       `claude attach` (session d'arrière-plan) ne pose aucun titre et ses hooks
+#       tournent hors du pane, l'état vient alors de `claude agents --json`
 #     - titre ✳ -> tour terminé : on regarde le contenu pour distinguer
 #         * menu interactif (Esc to cancel / ❯ 1.)         -> waiting
 #         * dernière prose finissant par une question « ? » -> waiting (probable)
@@ -70,6 +72,32 @@ ended_is_question() {
     | tail -3 | grep -q '?'
 }
 
+# État d'un pane Claude Code SANS titre (« claude attach <id> » d'une session
+# d'arrière-plan). $1 = pane_id, $2 = contenu affiché. Imprime waiting | work | idle.
+# `claude agents` coûte ~0,1 s : il n'est appelé que s'il existe un tel pane.
+untitled_claude_state() {
+  local tty id status=""
+  if printf '%s' "$2" | grep -qE 'Esc to cancel|Enter to select|Do you want|❯ [0-9]'; then
+    echo waiting; return
+  fi
+  tty="$(tmux display-message -p -t "$1" '#{pane_tty}' 2>/dev/null)"
+  id=""
+  [ -n "$tty" ] && id="$(ps -t "${tty#/dev/}" -o args= 2>/dev/null \
+    | sed -nE 's/^([^ ]*\/)?claude attach ([0-9a-f]+).*$/\2/p' | head -1)"
+  if [ -n "$id" ]; then
+    # Un objet JSON par ligne, puis le champ status de la session attachée.
+    status="$(PATH="$PATH:$HOME/.local/bin" claude agents --json 2>/dev/null \
+      | tr -d '\n' | tr '{' '\n' | grep -E "\"id\": *\"$id\"" \
+      | sed -nE 's/.*"status": *"([a-z_]+)".*/\1/p' | head -1)"
+  fi
+  case "$status" in
+    busy)    echo work ;;
+    waiting) echo waiting ;;
+    idle)    echo idle ;;
+    *)       if ended_is_question "$2"; then echo waiting; else echo idle; fi ;;
+  esac
+}
+
 # IMPORTANT : process substitution (et non un pipe) pour que les compteurs survivent.
 while IFS='|' read -r sess idx pane cmd title; do
   # État éventuel posé par les hooks Claude Code pour ce pane.
@@ -87,8 +115,18 @@ while IFS='|' read -r sess idx pane cmd title; do
 
   case "$title" in
     "")
-      # Titre vide -> shell (on ignore un éventuel fichier d'état périmé).
-      state="shell"
+      # Titre vide -> shell (on ignore un éventuel fichier d'état périmé), sauf si
+      # Claude Code tourne dans le pane (tmux le nomme « claude » ou « 2.1.348 »).
+      case "$cmd" in
+        claude|[0-9]*.[0-9]*.[0-9]*)
+          state="$(untitled_claude_state "$pane" "$(tmux capture-pane -t "${sess}:${idx}" -p 2>/dev/null)")"
+          case "$state" in
+            waiting) waiting=$((waiting + 1)) ;;
+            work)    work=$((work + 1)) ;;
+          esac
+          ;;
+        *) state="shell" ;;
+      esac
       ;;
     "✳"*)
       # Tour terminé. Ordre de confiance :

@@ -10,6 +10,8 @@
 #   panes.txt        lignes session:index|pane_id|périmètre|pid (optionnel) ;
 #                    « ALIVE » devient le PID de ce script (vivant), « DEAD » un PID
 #                    hors plage usuelle (jamais vivant)
+#   ps.txt           lignes pane_id|commande (optionnel), servies par tests/bin/ps
+#   agents.json      sortie de `claude agents --json` (optionnel, tests/bin/claude)
 #   expected.txt     badge attendu (ligne 1) puis « S:I=état » et, pour un cas avec
 #                    panes.txt, « S:I option=valeur », triés
 #

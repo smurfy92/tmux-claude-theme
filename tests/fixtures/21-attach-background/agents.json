@@ -1,0 +1,6 @@
+[
+  { "pid": 1, "kind": "interactive", "sessionId": "zz", "name": "autre", "status": "idle" },
+  { "pid": 2, "id": "aaaa1111", "kind": "background", "name": "a", "status": "busy", "state": "working" },
+  { "pid": 3, "id": "bbbb2222", "kind": "background", "name": "b", "status": "idle" },
+  { "pid": 4, "id": "cccc3333", "kind": "background", "name": "c", "status": "waiting" }
+]

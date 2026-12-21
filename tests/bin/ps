@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Faux ps : « ps -t <pane> -o args= » lit ps.txt du cas (lignes pane_id|commande).
+# Toute autre forme (« ps -p PID », périmètres) passe au vrai ps.
+set -u
+if [ "${1:-}" = "-t" ]; then
+  [ -r "${CC_FIXTURE:?}/ps.txt" ] && awk -F'|' -v p="${2:-}" '$1 == p { print $2 }' "$CC_FIXTURE/ps.txt"
+  exit 0
+fi
+exec /bin/ps "$@"

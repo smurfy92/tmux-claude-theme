@@ -1,0 +1,2 @@
+%1|claude attach aaaa1111
+%2|claude attach bbbb2222
