@@ -17,7 +17,7 @@ pane() { K capture-pane -p -t t; }
 K kill-server 2>/dev/null
 K -f "$CONF" new-session -d -s t -x 120 -y 30 'zsh -f'
 load_err="$(K source-file "$CONF" 2>&1)"
-for b in a 1 z w q c 6 ,; do K bind -T prefix "$b" set -g @hit "$b"; done
+for b in a 1 z w q c 6 ','; do K bind -T prefix "$b" set -g @hit "$b"; done
 fail=0
 expect_eq() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1 : obtenu « $2 », attendu « $3 »"; fail=1; fi; }
 
