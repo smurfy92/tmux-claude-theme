@@ -271,6 +271,7 @@ tmux-claude-theme/
 │   ├── bin/tmux         # le faux tmux lu par test.sh
 │   └── fixtures/<cas>/  # windows.txt, panes.txt, screens/, state/, expected.txt
 ├── .github/workflows/ci.yml  # shellcheck + test.sh
+├── CHANGELOG.md         # les changements de chaque version
 └── README.md
 ```
 
