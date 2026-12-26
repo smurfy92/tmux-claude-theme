@@ -172,7 +172,7 @@ n'est affiché et rien d'autre ne change.
 
 ### En une commande
 ```bash
-git clone <url-de-ton-repo> ~/tmux-claude-theme
+git clone https://github.com/smurfy92/tmux-claude-theme.git ~/tmux-claude-theme
 cd ~/tmux-claude-theme
 ./install.sh
 ```
@@ -280,7 +280,7 @@ tmux-claude-theme/
 ## 🧪 Tests
 
 ```bash
-./test.sh          # 20 cas : les 4 états, question libre, menu, hook périmé, purge, lien cassé, périmètre (13–20)
+./test.sh          # 22 cas : les 4 états, question libre, menu, hook périmé, purge, lien cassé, périmètre (13–20), session sans titre (21–22)
 shellcheck scripts/*.sh hooks/*.sh install.sh setup-hooks.sh test.sh tests/keyboard.sh tests/bin/*
 ```
 
